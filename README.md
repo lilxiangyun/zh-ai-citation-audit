@@ -21,6 +21,8 @@ npm run dev
 
 协作说明见 `CONTRIBUTING.md`，测试说明见 `docs/TESTING.md`。
 
+下一阶段规划见 `docs/ROADMAP.md`。
+
 ## 页面
 
 - `/`：首页与最近报告
