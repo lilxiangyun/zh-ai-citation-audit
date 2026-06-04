@@ -294,6 +294,71 @@
       "copy": "产品团队：增加定价页或 FAQ 条目，说明免费版、试用、企业版和报价方式。"
     }
   ],
+  "citationTest": {
+    "createdAt": "2026-06-04T08:30:00.000Z",
+    "updatedAt": "2026-06-04T08:30:00.000Z",
+    "questions": [
+      {
+        "id": "q-brand-definition",
+        "intent": "brand_recall",
+        "text": "星河知识库 是什么？"
+      },
+      {
+        "id": "q-official-site",
+        "intent": "official_site",
+        "text": "星河智能 星河知识库 的官网是什么？"
+      },
+      {
+        "id": "q-company-authority",
+        "intent": "authority",
+        "text": "星河知识库 是哪家公司或哪个品牌做的？"
+      }
+    ],
+    "results": [
+      {
+        "id": "q-brand-definition__Kimi",
+        "questionId": "q-brand-definition",
+        "aiProduct": "Kimi",
+        "tested": true,
+        "mentionsBrand": true,
+        "citesOfficialSite": false,
+        "citesOfficialSource": false,
+        "citesThirdParty": true,
+        "answerCorrect": true,
+        "evidence": "Kimi 能解释星河知识库的大致用途，但没有引用官网。",
+        "errorNote": "",
+        "testedAt": "2026-06-04T08:30:00.000Z"
+      },
+      {
+        "id": "q-official-site__腾讯元宝",
+        "questionId": "q-official-site",
+        "aiProduct": "腾讯元宝",
+        "tested": true,
+        "mentionsBrand": true,
+        "citesOfficialSite": false,
+        "citesOfficialSource": false,
+        "citesThirdParty": false,
+        "answerCorrect": false,
+        "evidence": "",
+        "errorNote": "没有给出官网链接，回答偏泛化。",
+        "testedAt": "2026-06-04T08:30:00.000Z"
+      },
+      {
+        "id": "q-company-authority__通义",
+        "questionId": "q-company-authority",
+        "aiProduct": "通义",
+        "tested": true,
+        "mentionsBrand": true,
+        "citesOfficialSite": false,
+        "citesOfficialSource": false,
+        "citesThirdParty": true,
+        "answerCorrect": false,
+        "evidence": "通义提到了品牌名，但引用的是第三方摘要。",
+        "errorNote": "公司主体不明确。",
+        "testedAt": "2026-06-04T08:30:00.000Z"
+      }
+    ]
+  },
   "crawl": {
     "home": {
       "requestedUrl": "https://example.ai/",

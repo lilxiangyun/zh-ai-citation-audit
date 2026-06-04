@@ -11,6 +11,18 @@ export async function saveReport(report: AuditReport) {
   return report;
 }
 
+export async function updateReport(
+  id: string,
+  updater: (report: AuditReport) => AuditReport
+) {
+  const report = await getReport(id);
+  if (!report) return null;
+
+  const updated = updater(report);
+  await saveReport(updated);
+  return updated;
+}
+
 export async function getReport(id: string) {
   const safeId = sanitizeId(id);
   const filePath = getReportPath(safeId);

@@ -133,6 +133,7 @@ export type AuditReport = {
   dimensions: DimensionReport[];
   topActions: ActionItem[];
   teamRecommendations: TeamRecommendation[];
+  citationTest?: import("@/lib/citation/types").CitationTest;
   crawl: Omit<CrawlSnapshot, "signals"> & {
     signals?: Omit<PageSignals, "bodyText"> & { bodyPreview: string };
   };

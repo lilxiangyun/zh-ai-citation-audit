@@ -5,6 +5,11 @@ import { DimensionBar } from "@/components/DimensionBar";
 import { ReportStatus } from "@/components/ReportStatus";
 import { ScoreBadge, scoreTone } from "@/components/ScoreBadge";
 import { SeverityLabel } from "@/components/SeverityLabel";
+import {
+  calculateCitationMetrics,
+  getCitationTest,
+  metricLabel
+} from "@/lib/citation";
 import { getReport } from "@/lib/reports";
 
 export default async function ReportPage({
@@ -22,6 +27,8 @@ export default async function ReportPage({
   }).format(new Date(report.createdAt));
 
   const signals = report.crawl.signals;
+  const citationTest = getCitationTest(report);
+  const citationMetrics = calculateCitationMetrics(citationTest);
 
   return (
     <main className="min-h-screen bg-panel">
@@ -39,12 +46,20 @@ export default async function ReportPage({
               {report.input.productName} · {createdAt}
             </p>
           </div>
-          <Link
-            href="/audit/new"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-[#135B73]"
-          >
-            再做一次体检
-          </Link>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href={`/reports/${report.id}/citation-test`}
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:bg-[#F0F4F8]"
+            >
+              真实被引率测试
+            </Link>
+            <Link
+              href="/audit/new"
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-[#135B73]"
+            >
+              再做一次体检
+            </Link>
+          </div>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
@@ -125,6 +140,50 @@ export default async function ReportPage({
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="mt-8 rounded-md border border-line bg-white p-5 shadow-soft sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <h2 className="text-xl font-semibold text-ink">
+                真实被引率测试
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-muted">
+                用同一组问题在 Kimi、腾讯元宝、通义中实测，统计 AI 是否真实提到品牌、
+                引用官网、引用官方来源，以及答案是否正确。
+              </p>
+            </div>
+            <Link
+              href={`/reports/${report.id}/citation-test`}
+              className="inline-flex min-h-10 w-fit items-center justify-center rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-[#135B73]"
+            >
+              录入测试结果
+            </Link>
+          </div>
+
+          <div className="mt-5 grid gap-3 md:grid-cols-4">
+            <Metric
+              label="品牌召回率"
+              value={metricLabel(citationMetrics.brandRecallRate)}
+            />
+            <Metric
+              label="官网引用率"
+              value={metricLabel(citationMetrics.officialSiteCitationRate)}
+            />
+            <Metric
+              label="官方来源率"
+              value={metricLabel(citationMetrics.officialSourceRate)}
+            />
+            <Metric
+              label="答案正确率"
+              value={metricLabel(citationMetrics.answerAccuracyRate)}
+            />
+          </div>
+
+          <p className="mt-4 text-sm text-muted">
+            已测试 {citationMetrics.totalTested} / {citationMetrics.totalPlanned}
+            条。首版采用人工录入，避免自动化登录第三方 AI 产品带来的稳定性和合规风险。
+          </p>
         </section>
 
         <section className="mt-8 grid gap-5 lg:grid-cols-2">
@@ -286,6 +345,17 @@ function Meta({ label, value }: { label: string; value: string }) {
     <div className="grid gap-1 sm:grid-cols-[96px_1fr]">
       <dt className="font-medium text-muted">{label}</dt>
       <dd className="break-words text-ink">{value}</dd>
+    </div>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-md border border-line bg-panel p-4">
+      <p className="text-sm font-semibold text-muted">{label}</p>
+      <p className="mt-2 text-2xl font-semibold tracking-normal text-ink">
+        {value}
+      </p>
     </div>
   );
 }
