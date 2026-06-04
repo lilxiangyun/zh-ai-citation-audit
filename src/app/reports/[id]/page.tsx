@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppHeader } from "@/components/AppHeader";
 import { DimensionBar } from "@/components/DimensionBar";
+import { ExportPdfButton } from "@/components/ExportPdfButton";
 import { ReportStatus } from "@/components/ReportStatus";
 import { ScoreBadge, scoreTone } from "@/components/ScoreBadge";
 import { SeverityLabel } from "@/components/SeverityLabel";
@@ -29,14 +30,19 @@ export default async function ReportPage({
   const signals = report.crawl.signals;
   const citationTest = getCitationTest(report);
   const citationMetrics = calculateCitationMetrics(citationTest);
+  const pdfFilename = buildPdfFilename(
+    report.input.brandName,
+    report.input.productName,
+    report.createdAt
+  );
 
   return (
     <main className="min-h-screen bg-panel">
       <AppHeader />
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <section className="print-container mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <Link href="/" className="text-sm font-medium text-brand">
+            <Link href="/" className="no-print text-sm font-medium text-brand">
               返回首页
             </Link>
             <h1 className="mt-3 text-2xl font-semibold tracking-normal text-ink sm:text-3xl">
@@ -46,7 +52,7 @@ export default async function ReportPage({
               {report.input.productName} · {createdAt}
             </p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="no-print flex flex-col gap-3 sm:flex-row">
             <Link
               href={`/reports/${report.id}/citation-test`}
               className="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:bg-[#F0F4F8]"
@@ -59,11 +65,12 @@ export default async function ReportPage({
             >
               再做一次体检
             </Link>
+            <ExportPdfButton filename={pdfFilename} />
           </div>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
-          <section className="rounded-md border border-line bg-white p-6 shadow-soft">
+          <section className="print-card rounded-md border border-line bg-white p-6 shadow-soft">
             <p className="text-sm font-semibold text-muted">总分</p>
             <div className="mt-4 flex items-end gap-3">
               <span className="text-6xl font-semibold tracking-normal text-ink">
@@ -104,7 +111,7 @@ export default async function ReportPage({
           </section>
         </div>
 
-        <section className="mt-8 rounded-md border border-line bg-white p-5 shadow-soft sm:p-6">
+        <section className="print-card mt-8 rounded-md border border-line bg-white p-5 shadow-soft sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-xl font-semibold text-ink">
@@ -142,7 +149,7 @@ export default async function ReportPage({
           </div>
         </section>
 
-        <section className="mt-8 rounded-md border border-line bg-white p-5 shadow-soft sm:p-6">
+        <section className="print-card mt-8 rounded-md border border-line bg-white p-5 shadow-soft sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h2 className="text-xl font-semibold text-ink">
@@ -155,7 +162,7 @@ export default async function ReportPage({
             </div>
             <Link
               href={`/reports/${report.id}/citation-test`}
-              className="inline-flex min-h-10 w-fit items-center justify-center rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-[#135B73]"
+              className="no-print inline-flex min-h-10 w-fit items-center justify-center rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-[#135B73]"
             >
               录入测试结果
             </Link>
@@ -190,7 +197,7 @@ export default async function ReportPage({
           {report.dimensions.map((dimension) => (
             <article
               key={dimension.key}
-              className="rounded-md border border-line bg-white p-5 shadow-soft"
+              className="print-card rounded-md border border-line bg-white p-5 shadow-soft"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -242,7 +249,7 @@ export default async function ReportPage({
         </section>
 
         <section className="mt-8 grid gap-5 lg:grid-cols-[1fr_1fr]">
-          <article className="rounded-md border border-line bg-white p-5 shadow-soft">
+          <article className="print-card rounded-md border border-line bg-white p-5 shadow-soft">
             <h2 className="text-lg font-semibold text-ink">
               可复制给团队的整改建议
             </h2>
@@ -258,7 +265,7 @@ export default async function ReportPage({
             </div>
           </article>
 
-          <article className="rounded-md border border-line bg-white p-5 shadow-soft">
+          <article className="print-card rounded-md border border-line bg-white p-5 shadow-soft">
             <h2 className="text-lg font-semibold text-ink">抓取快照</h2>
             <div className="mt-4 grid gap-3">
               <ReportStatus
@@ -284,7 +291,7 @@ export default async function ReportPage({
         </section>
 
         {signals ? (
-          <section className="mt-8 rounded-md border border-line bg-white p-5 shadow-soft sm:p-6">
+          <section className="print-card mt-8 rounded-md border border-line bg-white p-5 shadow-soft sm:p-6">
             <h2 className="text-lg font-semibold text-ink">页面识别结果</h2>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
               <div className="rounded-md border border-line bg-panel p-4">
@@ -365,4 +372,13 @@ function gradeLabel(score: number) {
   if (score >= 70) return "基础可用，仍需补证据";
   if (score >= 55) return "存在明显引用短板";
   return "不利于中文 AI 找到和引用";
+}
+
+function buildPdfFilename(brandName: string, productName: string, createdAt: string) {
+  const date = new Date(createdAt).toISOString().slice(0, 10);
+  return sanitizeFilename(`${brandName}-${productName}-中文AI引用友好度报告-${date}`);
+}
+
+function sanitizeFilename(filename: string) {
+  return filename.replace(/[\\/:*?"<>|]/g, "-").replace(/\s+/g, "");
 }

@@ -39,3 +39,37 @@ textarea,
 button {
   font: inherit;
 }
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .print-break-before {
+    break-before: page;
+  }
+
+  a::after {
+    content: "";
+  }
+}
