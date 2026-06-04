@@ -1,0 +1,27 @@
+name: 功能建议
+description: 提出新的检测维度、规则、页面或 GitHub 维护需求
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 需求背景
+      description: 这个功能解决什么实际问题？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 可以描述页面、规则、数据结构或交互流程。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      placeholder: |
+        - 可以 ...
+        - 不会 ...
+        - 报告中展示 ...

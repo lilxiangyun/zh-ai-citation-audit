@@ -1,0 +1,8 @@
+.next
+node_modules
+data/reports/*.json
+!data/reports/example-report.json
+*.log
+.env*
+.learnings/
+tsconfig.tsbuildinfo

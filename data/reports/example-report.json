@@ -1,0 +1,361 @@
+{
+  "id": "example-report",
+  "createdAt": "2026-06-04T07:30:00.000Z",
+  "input": {
+    "domain": "https://example.ai",
+    "brandName": "星河智能",
+    "productName": "星河知识库",
+    "wechatName": "",
+    "extraLinks": "",
+    "industry": "企业服务 / AI 知识库"
+  },
+  "targetUrl": "https://example.ai/",
+  "finalUrl": "https://example.ai/",
+  "overallScore": 48,
+  "dimensions": [
+    {
+      "key": "crawlability",
+      "name": "可抓取性",
+      "score": 58,
+      "summary": "中文 AI 能否稳定访问、读取并解析官网核心页面。当前短板明显，会影响中文 AI 的发现、理解或引用。",
+      "issues": [
+        {
+          "id": "crawlability-1",
+          "dimension": "crawlability",
+          "severity": "medium",
+          "title": "没有可访问的 sitemap.xml",
+          "evidence": "请求 https://example.ai/sitemap.xml 返回 404。",
+          "whyItMatters": "sitemap 能帮助 AI 抓取器发现产品页、文档页、FAQ 和政策页。",
+          "howToFix": "生成 sitemap.xml，覆盖首页、产品页、价格页、FAQ、关于我们、隐私政策和服务条款。",
+          "team": "开发",
+          "priority": 112
+        },
+        {
+          "id": "crawlability-2",
+          "dimension": "crawlability",
+          "severity": "medium",
+          "title": "首页可读正文偏少",
+          "evidence": "服务端可读正文约 680 字。",
+          "whyItMatters": "正文太少会让 AI 缺少足够事实来理解产品和引用答案。",
+          "howToFix": "在首页或产品页补充面向中文用户的产品说明、适用场景、限制条件和 FAQ。",
+          "team": "内容",
+          "priority": 113
+        },
+        {
+          "id": "crawlability-3",
+          "dimension": "crawlability",
+          "severity": "medium",
+          "title": "meta description 信息不足",
+          "evidence": "当前描述少于 40 字：企业知识库。",
+          "whyItMatters": "描述会影响 AI 对官网摘要和品牌定位的初始理解。",
+          "howToFix": "补充 60 到 120 字中文描述，包含产品是什么、服务谁、解决什么问题。",
+          "team": "内容",
+          "priority": 114
+        }
+      ]
+    },
+    {
+      "key": "quotability",
+      "name": "可引用性",
+      "score": 45,
+      "summary": "页面是否提供可被 AI 直接摘录、总结和引用的事实材料。当前短板明显，会影响中文 AI 的发现、理解或引用。",
+      "issues": [
+        {
+          "id": "quotability-1",
+          "dimension": "quotability",
+          "severity": "high",
+          "title": "缺少 FAQ 或问答结构",
+          "evidence": "未识别到 FAQ、常见问题或 Q&A 段落。",
+          "whyItMatters": "中文 AI 更容易引用直接回答用户问题的段落。",
+          "howToFix": "新增 FAQ 模块，用“什么是、适合谁、怎么收费、如何接入、和竞品区别”等自然问题组织内容。",
+          "team": "内容",
+          "priority": 131
+        },
+        {
+          "id": "quotability-2",
+          "dimension": "quotability",
+          "severity": "medium",
+          "title": "页面缺少发布时间或更新时间",
+          "evidence": "未识别到发布日期、发布时间或最近更新。",
+          "whyItMatters": "AI 在引用时需要判断内容是否仍然有效，时间信号会影响可信度。",
+          "howToFix": "在产品说明、文档和 FAQ 页面展示“更新于 YYYY-MM-DD”。",
+          "team": "内容",
+          "priority": 132
+        },
+        {
+          "id": "quotability-3",
+          "dimension": "quotability",
+          "severity": "medium",
+          "title": "缺少价格或套餐说明入口",
+          "evidence": "未识别到价格、定价、套餐或收费说明。",
+          "whyItMatters": "用户常问价格，AI 没有官方价格依据时会倾向拒答或引用第三方。",
+          "howToFix": "增加定价页或 FAQ 条目，说明免费版、试用、企业版和报价方式。",
+          "team": "产品",
+          "priority": 133
+        }
+      ]
+    },
+    {
+      "key": "authority",
+      "name": "官方性",
+      "score": 37,
+      "summary": "AI 是否容易判断该网站是品牌或产品的官方来源。当前短板明显，会影响中文 AI 的发现、理解或引用。",
+      "issues": [
+        {
+          "id": "authority-1",
+          "dimension": "authority",
+          "severity": "high",
+          "title": "缺少“关于我们”入口",
+          "evidence": "首页未识别到关于我们、公司介绍或团队链接。",
+          "whyItMatters": "AI 需要确认官网背后的公司和运营主体，缺少入口会削弱官方性。",
+          "howToFix": "新增关于我们页，并在首页页头或页脚链接；页面写清公司全称、品牌关系和业务范围。",
+          "team": "运营",
+          "priority": 121
+        },
+        {
+          "id": "authority-2",
+          "dimension": "authority",
+          "severity": "high",
+          "title": "缺少联系方式",
+          "evidence": "未识别到联系我们入口、邮箱或电话。",
+          "whyItMatters": "联系方式是官方可信来源的重要验证信号。",
+          "howToFix": "添加联系我们页，包含商务邮箱、客服电话、公司地址或工单入口。",
+          "team": "运营",
+          "priority": 122
+        },
+        {
+          "id": "authority-3",
+          "dimension": "authority",
+          "severity": "medium",
+          "title": "缺少 ICP 备案展示",
+          "evidence": "首页未识别到 ICP 备案号。",
+          "whyItMatters": "中国市场中，备案信息能帮助 AI 和用户判断站点主体可信度。",
+          "howToFix": "在页脚展示 ICP 备案号并链接到工信部备案查询；如果是境外主体，补充合法运营说明。",
+          "team": "法务",
+          "priority": 123
+        },
+        {
+          "id": "authority-4",
+          "dimension": "authority",
+          "severity": "medium",
+          "title": "缺少隐私政策入口",
+          "evidence": "首页未识别到隐私政策链接。",
+          "whyItMatters": "隐私政策是 B2B 产品和 AI 引用判断官方规范性的基础页面。",
+          "howToFix": "新增隐私政策页，并在页脚常驻展示。",
+          "team": "法务",
+          "priority": 124
+        }
+      ]
+    },
+    {
+      "key": "semantic",
+      "name": "中文语义友好度",
+      "score": 50,
+      "summary": "中文用户的自然问法、别名和行业词是否能在页面中被召回。当前短板明显，会影响中文 AI 的发现、理解或引用。",
+      "issues": [
+        {
+          "id": "semantic-1",
+          "dimension": "semantic",
+          "severity": "high",
+          "title": "标题区没有同时覆盖品牌名和产品名",
+          "evidence": "检测标题区为：星河智能 - 企业知识库。",
+          "whyItMatters": "中文 AI 对品牌和产品的匹配通常依赖 title、description 和 H1。",
+          "howToFix": "在 title、description、H1 中同时写入“星河智能”和“星河知识库”，并补充“企业知识库、AI 问答、知识管理”等品类词。",
+          "team": "内容",
+          "priority": 141
+        },
+        {
+          "id": "semantic-2",
+          "dimension": "semantic",
+          "severity": "medium",
+          "title": "缺少中文别名或简称说明",
+          "evidence": "未识别到“简称、别名、也叫、又称”等表达。",
+          "whyItMatters": "用户常用简称、旧称或行业俗称提问，缺少别名会影响 AI 召回。",
+          "howToFix": "增加一句“星河知识库也常被称为企业 AI 知识库、内部知识问答系统”，列出中文简称、英文名和行业叫法。",
+          "team": "内容",
+          "priority": 142
+        },
+        {
+          "id": "semantic-3",
+          "dimension": "semantic",
+          "severity": "medium",
+          "title": "缺少中文用户常见问法覆盖",
+          "evidence": "未识别到足够自然问题句。",
+          "whyItMatters": "中文 AI 问答更偏向匹配“用户会怎么问”。",
+          "howToFix": "用真实搜索问法写 8 到 12 个 FAQ：是什么、怎么用、是否免费、支持哪些平台、和某方案区别。",
+          "team": "内容",
+          "priority": 143
+        }
+      ]
+    },
+    {
+      "key": "ecosystem",
+      "name": "生态覆盖度",
+      "score": 48,
+      "summary": "官网之外是否有中文生态节点帮助 AI 交叉验证和补充理解。当前短板明显，会影响中文 AI 的发现、理解或引用。",
+      "issues": [
+        {
+          "id": "ecosystem-1",
+          "dimension": "ecosystem",
+          "severity": "high",
+          "title": "缺少官网外中文生态链接",
+          "evidence": "未识别到公众号、知乎、B站、GitHub、文档或媒体报道链接。",
+          "whyItMatters": "AI 往往通过多来源交叉验证品牌信息，只有官网会降低覆盖面。",
+          "howToFix": "在官网页脚或资源页添加公众号、知乎、B站、开发者文档、GitHub、媒体报道等官方入口。",
+          "team": "运营",
+          "priority": 151
+        },
+        {
+          "id": "ecosystem-2",
+          "dimension": "ecosystem",
+          "severity": "medium",
+          "title": "缺少公众号信号",
+          "evidence": "未提供公众号名，页面也未识别到公众号入口。",
+          "whyItMatters": "公众号是中文生态中常见的官方内容分发节点。",
+          "howToFix": "在官网展示公众号名称和二维码替代文本，并在关于我们页说明这是官方公众号。",
+          "team": "运营",
+          "priority": 152
+        },
+        {
+          "id": "ecosystem-3",
+          "dimension": "ecosystem",
+          "severity": "medium",
+          "title": "缺少文档或帮助中心入口",
+          "evidence": "未识别到开发者文档、API、SDK 或帮助中心链接。",
+          "whyItMatters": "AI 在回答接入、配置、限制等问题时需要稳定文档来源。",
+          "howToFix": "添加文档站或帮助中心，覆盖快速开始、API、常见错误、版本更新和限制说明。",
+          "team": "开发",
+          "priority": 153
+        }
+      ]
+    }
+  ],
+  "topActions": [
+    {
+      "title": "缺少“关于我们”入口",
+      "priority": 121,
+      "owner": "运营",
+      "whyItMatters": "AI 需要确认官网背后的公司和运营主体，缺少入口会削弱官方性。",
+      "howToFix": "新增关于我们页，并在首页页头或页脚链接；页面写清公司全称、品牌关系和业务范围。",
+      "relatedIssueIds": ["authority-1"]
+    },
+    {
+      "title": "缺少联系方式",
+      "priority": 122,
+      "owner": "运营",
+      "whyItMatters": "联系方式是官方可信来源的重要验证信号。",
+      "howToFix": "添加联系我们页，包含商务邮箱、客服电话、公司地址或工单入口。",
+      "relatedIssueIds": ["authority-2"]
+    },
+    {
+      "title": "缺少 FAQ 或问答结构",
+      "priority": 131,
+      "owner": "内容",
+      "whyItMatters": "中文 AI 更容易引用直接回答用户问题的段落。",
+      "howToFix": "新增 FAQ 模块，用“什么是、适合谁、怎么收费、如何接入、和竞品区别”等自然问题组织内容。",
+      "relatedIssueIds": ["quotability-1"]
+    },
+    {
+      "title": "标题区没有同时覆盖品牌名和产品名",
+      "priority": 141,
+      "owner": "内容",
+      "whyItMatters": "中文 AI 对品牌和产品的匹配通常依赖 title、description 和 H1。",
+      "howToFix": "在 title、description、H1 中同时写入“星河智能”和“星河知识库”，并补充“企业知识库、AI 问答、知识管理”等品类词。",
+      "relatedIssueIds": ["semantic-1"]
+    },
+    {
+      "title": "缺少官网外中文生态链接",
+      "priority": 151,
+      "owner": "运营",
+      "whyItMatters": "AI 往往通过多来源交叉验证品牌信息，只有官网会降低覆盖面。",
+      "howToFix": "在官网页脚或资源页添加公众号、知乎、B站、开发者文档、GitHub、媒体报道等官方入口。",
+      "relatedIssueIds": ["ecosystem-1"]
+    }
+  ],
+  "teamRecommendations": [
+    {
+      "team": "开发",
+      "copy": "开发团队：生成 sitemap.xml，覆盖首页、产品页、价格页、FAQ、关于我们、隐私政策和服务条款。"
+    },
+    {
+      "team": "内容",
+      "copy": "内容团队：新增 FAQ 模块，用“什么是、适合谁、怎么收费、如何接入、和竞品区别”等自然问题组织内容。"
+    },
+    {
+      "team": "运营",
+      "copy": "运营团队：新增关于我们页，并在首页页头或页脚链接；页面写清公司全称、品牌关系和业务范围。"
+    },
+    {
+      "team": "法务",
+      "copy": "法务团队：在页脚展示 ICP 备案号并链接到工信部备案查询；如果是境外主体，补充合法运营说明。"
+    },
+    {
+      "team": "产品",
+      "copy": "产品团队：增加定价页或 FAQ 条目，说明免费版、试用、企业版和报价方式。"
+    }
+  ],
+  "crawl": {
+    "home": {
+      "requestedUrl": "https://example.ai/",
+      "finalUrl": "https://example.ai/",
+      "status": 200,
+      "ok": true,
+      "durationMs": 628,
+      "contentType": "text/html; charset=utf-8",
+      "sizeBytes": 15240
+    },
+    "robots": {
+      "requestedUrl": "https://example.ai/robots.txt",
+      "finalUrl": "https://example.ai/robots.txt",
+      "status": 200,
+      "ok": true,
+      "durationMs": 103,
+      "contentType": "text/plain",
+      "sizeBytes": 88
+    },
+    "sitemap": {
+      "requestedUrl": "https://example.ai/sitemap.xml",
+      "finalUrl": "https://example.ai/sitemap.xml",
+      "status": 404,
+      "ok": false,
+      "durationMs": 96,
+      "contentType": "text/html",
+      "sizeBytes": 921
+    },
+    "playWrightFallbackReady": true,
+    "signals": {
+      "title": "星河智能 - 企业知识库",
+      "description": "企业知识库。",
+      "h1": ["让团队知识被 AI 用起来"],
+      "headings": ["让团队知识被 AI 用起来", "产品能力", "客户案例"],
+      "textLength": 680,
+      "paragraphCount": 8,
+      "scriptCount": 19,
+      "linkCount": 12,
+      "links": [],
+      "hasFaq": false,
+      "faqItems": [],
+      "hasQuestionLikeHeadings": false,
+      "hasPublishedDate": false,
+      "hasAuthorOrOrg": true,
+      "hasEmail": false,
+      "hasPhone": false,
+      "hasPrice": false,
+      "hasProductExplainer": true,
+      "hasIcp": false,
+      "chineseRatio": 0.74,
+      "foundAliases": [],
+      "internalLinks": {},
+      "ecosystemLinks": {
+        "微信公众号": [],
+        "知乎": [],
+        "B站": [],
+        "GitHub": [],
+        "开发者文档": [],
+        "媒体报道": [],
+        "其他": []
+      },
+      "bodyPreview": "星河智能 企业知识库 让团队知识被 AI 用起来 产品能力 支持知识导入、权限管理、智能问答和企业搜索。客户案例 覆盖客服、销售、培训和内部知识管理场景。"
+    }
+  }
+}
